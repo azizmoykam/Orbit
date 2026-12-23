@@ -1,0 +1,143 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student, admin, or owner account profile and learning stats.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "telegramUsername": { "type": "string", "maxLength": 64 },
+        "role": { "type": "string", "enum": ["student", "admin", "owner"] },
+        "plan": { "type": "string", "enum": ["regular", "pro", "ultra"] },
+        "xp": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "lastActiveDate": { "type": "string", "maxLength": 32 },
+        "language": { "type": "string", "maxLength": 16 },
+        "currency": { "type": "string", "maxLength": 8 },
+        "examDate": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "plan", "xp", "streak", "language", "currency"]
+    },
+    "SavedNote": {
+      "title": "SavedNote",
+      "description": "A saved word, concept, or confusing problem with optional AI explanation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 2000 },
+        "category": { "type": "string", "enum": ["word", "problem", "formula", "note"] },
+        "subject": { "type": "string", "maxLength": 64 },
+        "explanation": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "content", "category", "subject"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed practice quiz or mock exam result.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 64 },
+        "mode": { "type": "string", "enum": ["stage_quiz", "mock_exam", "daily", "mistake_review"] },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "durationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "mode", "score", "total"]
+    },
+    "AssignmentSubmission": {
+      "title": "AssignmentSubmission",
+      "description": "Student homework submitted for teacher review.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 64 },
+        "promptTitle": { "type": "string", "maxLength": 200 },
+        "answerText": { "type": "string", "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["pending", "reviewed"] },
+        "feedback": { "type": "string", "maxLength": 2000 },
+        "grade": { "type": "integer" }
+      },
+      "required": ["ownerId", "studentName", "subject", "promptTitle", "answerText", "status"]
+    },
+    "CustomLesson": {
+      "title": "CustomLesson",
+      "description": "Admin/Owner published course lesson.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "subject": { "type": "string", "maxLength": 64 },
+        "duration": { "type": "string", "maxLength": 32 },
+        "theorySummary": { "type": "string", "maxLength": 3000 },
+        "videoUrl": { "type": "string", "maxLength": 400 },
+        "authorEmail": { "type": "string", "maxLength": 160 }
+      },
+      "required": ["title", "subject", "duration", "theorySummary"]
+    },
+    "CustomQuestion": {
+      "title": "CustomQuestion",
+      "description": "Admin/Owner published 3-stage exam question.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string", "maxLength": 64 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "prompt": { "type": "string", "maxLength": 1500 },
+        "explanation": { "type": "string", "maxLength": 2500 },
+        "correctIndex": { "type": "integer" }
+      },
+      "required": ["subject", "topic", "difficulty", "prompt", "explanation", "correctIndex"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Global site headline, announcement banner, and pricing configuration managed by owner.",
+      "type": "object",
+      "properties": {
+        "heroTitle": { "type": "string", "maxLength": 160 },
+        "heroSubtitle": { "type": "string", "maxLength": 360 },
+        "announcement": { "type": "string", "maxLength": 240 },
+        "proPriceUsd": { "type": "number" },
+        "ultraPriceUsd": { "type": "number" }
+      },
+      "required": ["heroTitle", "heroSubtitle", "proPriceUsd", "ultraPriceUsd"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and subscription record (owner/admin access only)."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/SavedNote" },
+      "description": "Saved words, concepts, and problems owned by the user."
+    },
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Quiz and mock exam attempts owned by the user."
+    },
+    "/users/{userId}/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/AssignmentSubmission" },
+      "description": "Teacher-reviewed homework submissions owned by the user."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/CustomLesson" },
+      "description": "Published lessons visible to learners; writable only by admin/owner."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/CustomQuestion" },
+      "description": "Published practice questions visible to learners; writable only by admin/owner."
+    },
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Owner-editable site configuration and pricing."
+    }
+  }
+}

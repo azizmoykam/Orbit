@@ -1,0 +1,6 @@
+{
+  "name": "ORBit",
+  "description": "University exam preparation platform with 3-stage interactive learning, AI tutor, personal mentor, multilingual interface, and Telegram bot integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

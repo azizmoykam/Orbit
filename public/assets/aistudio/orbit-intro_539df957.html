@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORBit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600&display=swap">
+<style>
+html,body{margin:0;height:100%}
+.hero{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3vw,28px);padding:24px;box-sizing:border-box;background:#16181C;color:#F2F3F5;font-family:Manrope,system-ui,sans-serif;text-align:center}
+svg{width:min(640px,100%);height:auto;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.l{stroke:#F2F3F5;stroke-width:28}
+p{margin:0;font-size:clamp(12px,2.4vw,18px);letter-spacing:.32em;padding-left:.32em}
+.o{transform-origin:200px 200px;animation:o 1.1s cubic-bezier(.2,.8,.2,1) both}
+.ring{stroke:#B9FF54;stroke-width:7;stroke-dasharray:100;animation:draw 1.2s .5s ease-in-out both}
+.gap{stroke:#16181C;stroke-width:19;stroke-linecap:butt;stroke-dasharray:100;animation:draw 1.2s .5s ease-in-out both}
+.in{animation:in .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.pop{fill:#B9FF54;animation:in .5s var(--d) both}
+p{animation:fade 1s 1.9s both}
+@keyframes o{from{opacity:0;transform:scale(.7) rotate(-90deg)}}
+@keyframes draw{from{stroke-dashoffset:100;opacity:0}5%{opacity:1}}
+@keyframes in{from{opacity:0;transform:translateX(-24px)}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="hero">
+<svg viewBox="62 80 736 240" role="img" aria-label="ORBit">
+<g class="o"><circle class="l" cx="200" cy="200" r="86"/></g>
+<g transform="rotate(-24 200 200)">
+<path d="M70 200A130 40 0 0 1 330 200" stroke="#B9FF54" stroke-width="7" opacity=".3" class="in" style="--d:1s"/>
+<path class="gap" pathLength="100" d="M70 200A130 40 0 0 0 330 200"/>
+<path class="ring" pathLength="100" d="M70 200A130 40 0 0 0 330 200"/>
+<circle class="pop" style="--d:1.6s" cx="330" cy="200" r="14"/>
+</g>
+<g transform="translate(20 0)">
+<path class="l in" style="--d:.55s" d="M338 114V286M338 114H392A44 44 0 0 1 392 202H338M386 202L440 286"/>
+<path class="l in" style="--d:.7s" d="M492 114V286M492 114H534A41 41 0 0 1 534 196H492M534 196H540A45 45 0 0 1 540 286H492"/>
+<path class="l in" style="--d:.85s" d="M638 172V286"/>
+<path class="l in" style="--d:1s" d="M704 134V256Q704 286 734 286H746M688 180H744"/>
+<circle class="pop" style="--d:1.5s" cx="638" cy="120" r="18"/>
+</g>
+</svg>
+<p>ПЛАТФОРМА ДЛЯ УЧЁБЫ</p>
+</main>
+</body>
+</html>
